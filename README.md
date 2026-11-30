@@ -37,6 +37,12 @@ release SHA-256 verified before extraction. Pull requests build without
 publishing. Publish is manually dispatched. Update the service-store preset
 after resolving the published image to its immutable digest.
 
+## Supported targets & prerequisites
+
+- Linux x64 host running rootless Podman, `systemd` user services, and [Lerd](https://github.com/geoffjay/lerd) (or compatible Lerd service/worker setup)
+- GitHub CLI (`gh`) authenticated with organization permissions for runner group management
+- Trusted private repositories only (do not expose this runner to public pull requests or untrusted workflows)
+
 ## Local checks
 
 ```sh
@@ -46,3 +52,18 @@ podman build -t lerd-actions-runner:local image
 ```
 
 Live validation requires a registered test runner and rootless Podman.
+
+## Releases & container images
+
+- CI builds and checks the runner image on every push and pull request (`CI` workflow).
+- Container releases are manually dispatched via [`.github/workflows/publish.yml`](.github/workflows/publish.yml) to publish an immutable version tag to `ghcr.io/illuma-law/lerd-actions-runner`.
+
+## Support
+
+- **Bugs and feature requests:** Open an issue in this repository using synthetic examples; never include runner tokens, credentials, or confidential data.
+- **Security vulnerabilities:** Use GitHub private vulnerability reporting on this repository or see the organization security policy.
+- **Product enquiries (illuma.law):** Visit [illuma.law](https://www.illuma.law/) or email [info@illuma.law](mailto:info@illuma.law).
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 LUMINOUS GIANT - UNIPESSOAL LDA.
